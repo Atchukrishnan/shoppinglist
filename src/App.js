@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [num, setNum] = useState(0)
+    function generateRandom() {
+        const newNumber = Math.floor(Math.random() * 10) + 1
+        setNum(newNumber)
+    }
+    function increment() {
+        setNum(num + 1)
+    }
+    function decrement() {
+        setNum(num - 1)
+    }
+    function reset() {
+        setNum(0)
+    }
+    return (<div className="App">
+        <h1>{num}</h1>
+        <button onClick={generateRandom}>Random Number</button>
+        <button onClick={increment}>INC</button>
+        <button onClick={decrement}>DEC</button>
+        <button onClick={reset}>Reset</button>
+    </div>)
 }
-
-export default App;
+export default App
